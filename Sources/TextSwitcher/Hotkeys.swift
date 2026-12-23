@@ -60,8 +60,12 @@ final class HotkeyManager {
     private var tap: CFMachPort?
     private var source: CFRunLoopSource?
     private var shiftDetector = ShiftTapDetector()
+    private var activationObserver: NSObjectProtocol?
+    /// What was typed since the cursor was last placed; see TypingBuffer.
+    let typed = TypingBuffer()
     var onPress: ((UInt32) -> Void)?
     init() {
+        activationObserver = NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.didActivateApplicationNotification, object: nil, queue: .main) { [weak self] _ in self?.typed.reset() }
         var event = EventTypeSpec(eventClass: OSType(kEventClassKeyboard), eventKind: UInt32(kEventHotKeyPressed))
         InstallEventHandler(GetApplicationEventTarget(), { _, event, userData in
             guard let event, let userData else { return OSStatus(eventNotHandledErr) }
@@ -76,12 +80,13 @@ final class HotkeyManager {
         let previous = shortcuts[id]
         if let old = refs.removeValue(forKey: id) { UnregisterEventHotKey(old) }
         shortcuts.removeValue(forKey: id)
-        stopShiftMonitor()
+        shiftDetector.cancel()
+        // Creation fails until Accessibility is granted. The permission poll in
+        // the app retries it once access is available.
+        let monitoring = startMonitor()
         if shortcut.isShift {
-            // Registration can precede granting Accessibility. The permission poll
-            // in the app retries creation once access is available.
             shortcuts[id] = shortcut
-            return !AXIsProcessTrusted() || startShiftMonitor()
+            return !AXIsProcessTrusted() || monitoring
         }
         var ref: EventHotKeyRef?
         let status = RegisterEventHotKey(shortcut.keyCode, shortcut.modifiers, EventHotKeyID(signature: 0x54535754, id: id), GetApplicationEventTarget(), 0, &ref)
@@ -93,18 +98,39 @@ final class HotkeyManager {
         shortcuts[id] = shortcut
         return true
     }
-    func retryShiftMonitor() {
-        if shortcuts.values.contains(where: \.isShift), tap == nil, AXIsProcessTrusted() { _ = startShiftMonitor() }
+    func retryMonitor() {
+        if !shortcuts.isEmpty, tap == nil, AXIsProcessTrusted() { _ = startMonitor() }
     }
-    private func startShiftMonitor() -> Bool {
+    private func track(_ event: CGEvent) {
+        let flags = event.flags
+        let code = UInt32(event.getIntegerValueField(.keyboardEventKeycode))
+        var modifiers: UInt32 = 0
+        if flags.contains(.maskCommand) { modifiers |= UInt32(cmdKey) }
+        if flags.contains(.maskControl) { modifiers |= UInt32(controlKey) }
+        if flags.contains(.maskAlternate) { modifiers |= UInt32(optionKey) }
+        if flags.contains(.maskShift) { modifiers |= UInt32(shiftKey) }
+        if shortcuts.values.contains(Shortcut(keyCode: code, modifiers: modifiers)) { return }
+        if flags.contains(.maskCommand) || flags.contains(.maskControl) { typed.reset(); return }
+        if code == 51 {
+            if flags.contains(.maskAlternate) { typed.reset() } else { typed.deleteBackward() }
+            return
+        }
+        var length = 0
+        var characters = [UniChar](repeating: 0, count: 8)
+        event.keyboardGetUnicodeString(maxStringLength: characters.count, actualStringLength: &length, unicodeString: &characters)
+        typed.type(String(utf16CodeUnits: characters, count: min(length, characters.count)))
+    }
+    private func startMonitor() -> Bool {
         if tap != nil { return true }
         let types: [CGEventType] = [.flagsChanged, .keyDown, .leftMouseDown, .rightMouseDown, .otherMouseDown, .scrollWheel]
         let mask = types.reduce(CGEventMask(0)) { $0 | (CGEventMask(1) << $1.rawValue) }
         guard let tap = CGEvent.tapCreate(tap: .cgSessionEventTap, place: .headInsertEventTap, options: .defaultTap, eventsOfInterest: mask, callback: { _, type, event, data in
             guard let data else { return Unmanaged.passUnretained(event) }
             let manager = Unmanaged<HotkeyManager>.fromOpaque(data).takeUnretainedValue()
+            if event.getIntegerValueField(.eventSourceUserData) == syntheticEventMarker { return Unmanaged.passUnretained(event) }
             if type == .tapDisabledByTimeout || type == .tapDisabledByUserInput {
                 manager.shiftDetector.cancel()
+                manager.typed.reset()
                 if let tap = manager.tap { CGEvent.tapEnable(tap: tap, enable: true) }
             } else if type == .flagsChanged {
                 let flags = event.flags
@@ -113,8 +139,11 @@ final class HotkeyManager {
                     shift: flags.contains(.maskShift),
                     otherModifiers: !flags.intersection([.maskCommand, .maskControl, .maskAlternate, .maskSecondaryFn]).isEmpty,
                     time: ProcessInfo.processInfo.systemUptime)
-                if trigger { DispatchQueue.main.async { manager.onPress?(1) } }
-            } else { manager.shiftDetector.cancel() }
+                if trigger, manager.shortcuts.values.contains(where: \.isShift) { DispatchQueue.main.async { manager.onPress?(1) } }
+            } else {
+                manager.shiftDetector.cancel()
+                if type == .keyDown { manager.track(event) } else if type != .scrollWheel { manager.typed.reset() }
+            }
             // Pass every event through: Shift continues to work normally everywhere.
             return Unmanaged.passUnretained(event)
         }, userInfo: Unmanaged.passUnretained(self).toOpaque()) else { return false }
@@ -124,11 +153,11 @@ final class HotkeyManager {
         CGEvent.tapEnable(tap: tap, enable: true)
         return true
     }
-    private func stopShiftMonitor() {
+    private func stopMonitor() {
         if let source { CFRunLoopRemoveSource(CFRunLoopGetMain(), source, .commonModes) }
         if let tap { CFMachPortInvalidate(tap) }
-        source = nil; tap = nil; shiftDetector.cancel()
+        source = nil; tap = nil; shiftDetector.cancel(); typed.reset()
     }
-    func suspend() { refs.values.forEach { UnregisterEventHotKey($0) }; refs.removeAll(); shortcuts.removeAll(); stopShiftMonitor() }
-    deinit { suspend(); if let handler { RemoveEventHandler(handler) } }
+    func suspend() { refs.values.forEach { UnregisterEventHotKey($0) }; refs.removeAll(); shortcuts.removeAll(); stopMonitor() }
+    deinit { suspend(); if let activationObserver { NSWorkspace.shared.notificationCenter.removeObserver(activationObserver) }; if let handler { RemoveEventHandler(handler) } }
 }

@@ -5,12 +5,12 @@
 "convert" = "Popraw układ klawiatury";
 "recordShortcut" = "Naciśnij klawisze…";
 "changeShortcut" = "Zmień skrót";
-"automaticHint" = "Konwertowany jest zaznaczony tekst. Bez zaznaczenia konwertowane jest całe aktywne pole.";
+"automaticHint" = "Zaznaczony tekst jest zawsze konwertowany. Bez zaznaczenia o alfabecie decyduje słowo przy kursorze. Ponowne użycie cofa zmianę.";
 "launchAtLogin" = "Uruchamiaj po zalogowaniu";
 "accessibilityAllowed" = "Dostęp do funkcji Dostępność przyznany";
 "accessibilityRequired" = "Wymagany dostęp do funkcji Dostępność";
 "allow" = "Zezwól…";
-"lettersHint" = "Zmieniają się tylko litery, z zachowaniem wielkości. Cyfry, znaki i litery na klawiszach ze znakami pozostają bez zmian.";
+"lettersHint" = "Każdy znak staje się tym, co ten sam klawisz wpisuje w drugim układzie, także litery na klawiszach ze znakami. Cudzysłowy i nawiasy wokół tekstu pozostają.";
 "recordingHint" = "Naciśnij i zwolnij Shift albo wybierz skrót z ⌘, ⌃, ⌥ lub F1–F20. Esc anuluje.";
 "shiftHint" = "Krótko naciśnij i zwolnij Shift. Wielkie litery i zaznaczanie z Shift nie uruchamiają konwersji.";
 "localOnly" = "Wszystko pozostaje na tym Macu";
@@ -40,3 +40,8 @@
 "chooseTwoLayouts" = "Wybierz dwa różne układy włączone w macOS.";
 "activeLayoutRequired" = "Przełącz na jeden z wybranych układów, aby określić kierunek konwersji.";
 "unsupportedSources" = "Niedostępne do bezpośredniej konwersji liter:";
+"scope" = "Bez zaznaczenia";
+"scopeLastWord" = "Ostatnie słowo";
+"scopeUntilOther" = "Wstecz do innego alfabetu";
+"scopeWholeText" = "Całe pole, jeden alfabet";
+"switchInput" = "Przełączaj język wprowadzania po konwersji";

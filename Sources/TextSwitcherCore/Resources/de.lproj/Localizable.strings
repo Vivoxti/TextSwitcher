@@ -5,12 +5,12 @@
 "convert" = "Tastaturlayout korrigieren";
 "recordShortcut" = "Tasten drücken…";
 "changeShortcut" = "Kurzbefehl ändern";
-"automaticHint" = "Markierter Text wird konvertiert. Ohne Auswahl wird das gesamte aktive Feld konvertiert.";
+"automaticHint" = "Markierter Text wird immer konvertiert. Ohne Auswahl bestimmt das Wort am Cursor, welches Alphabet konvertiert wird. Erneutes Auslösen macht es rückgängig.";
 "launchAtLogin" = "Bei der Anmeldung starten";
 "accessibilityAllowed" = "Bedienungshilfen erlaubt";
 "accessibilityRequired" = "Zugriff auf Bedienungshilfen erforderlich";
 "allow" = "Erlauben…";
-"lettersHint" = "Nur Buchstaben ändern sich; Groß- und Kleinschreibung bleibt erhalten. Zahlen, Satzzeichen und Buchstaben auf Satzzeichentasten bleiben unverändert.";
+"lettersHint" = "Jedes Zeichen wird zu dem, was dieselbe Taste im anderen Layout schreibt, auch Buchstaben auf Satzzeichentasten. Paarige Anführungszeichen und Klammern um Text bleiben erhalten.";
 "recordingHint" = "Shift kurz drücken und loslassen oder einen Kurzbefehl mit ⌘, ⌃, ⌥ oder F1–F20 wählen. Esc bricht ab.";
 "shiftHint" = "Shift kurz drücken und loslassen. Großbuchstaben und Auswahlen mit Shift lösen keine Konvertierung aus.";
 "localOnly" = "Alles bleibt auf diesem Mac";
@@ -40,3 +40,8 @@
 "chooseTwoLayouts" = "Wähle zwei unterschiedliche, in macOS aktivierte Layouts.";
 "activeLayoutRequired" = "Wechsle zu einem gewählten Layout, um die Konvertierungsrichtung festzulegen.";
 "unsupportedSources" = "Für direkte Buchstabenkonvertierung nicht verfügbar:";
+"scope" = "Ohne Auswahl";
+"scopeLastWord" = "Letztes Wort";
+"scopeUntilOther" = "Zurück bis zum anderen Alphabet";
+"scopeWholeText" = "Ganzes Feld, ein Alphabet";
+"switchInput" = "Eingabesprache nach dem Konvertieren wechseln";

@@ -5,12 +5,12 @@
 "convert" = "Corriger la disposition";
 "recordShortcut" = "Appuyez sur les touches…";
 "changeShortcut" = "Modifier le raccourci";
-"automaticHint" = "Le texte sélectionné est converti. Sans sélection, tout le champ actif est converti.";
+"automaticHint" = "Le texte sélectionné est toujours converti. Sans sélection, le mot au curseur détermine l’alphabet converti. Déclenchez à nouveau pour annuler.";
 "launchAtLogin" = "Ouvrir à la connexion";
 "accessibilityAllowed" = "Accès à l’accessibilité autorisé";
 "accessibilityRequired" = "Accès à l’accessibilité requis";
 "allow" = "Autoriser…";
-"lettersHint" = "Seules les lettres changent, en conservant la casse. Chiffres, ponctuation et lettres associées à des touches de ponctuation restent inchangés.";
+"lettersHint" = "Chaque caractère devient celui de la même touche dans l’autre disposition, y compris les lettres des touches de ponctuation. Les guillemets et crochets qui entourent un texte sont conservés.";
 "recordingHint" = "Appuyez puis relâchez Shift, ou choisissez un raccourci avec ⌘, ⌃, ⌥ ou F1–F20. Échap annule.";
 "shiftHint" = "Appuyez brièvement puis relâchez Shift. La saisie de majuscules et la sélection avec Shift ne déclenchent pas la conversion.";
 "localOnly" = "Tout reste sur ce Mac";
@@ -40,3 +40,8 @@
 "chooseTwoLayouts" = "Choisissez deux dispositions différentes activées dans macOS.";
 "activeLayoutRequired" = "Passez à l’une des dispositions choisies pour déterminer le sens de conversion.";
 "unsupportedSources" = "Indisponibles pour la conversion directe des lettres :";
+"scope" = "Sans sélection";
+"scopeLastWord" = "Dernier mot";
+"scopeUntilOther" = "En arrière jusqu’à l’autre alphabet";
+"scopeWholeText" = "Tout le champ, un seul alphabet";
+"switchInput" = "Changer la langue de saisie après la conversion";

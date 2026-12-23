@@ -5,12 +5,12 @@
 "convert" = "Correggi layout";
 "recordShortcut" = "Premi i tasti…";
 "changeShortcut" = "Modifica scorciatoia";
-"automaticHint" = "Viene convertito il testo selezionato. Senza selezione, viene convertito tutto il campo attivo.";
+"automaticHint" = "Il testo selezionato viene sempre convertito. Senza selezione, la parola al cursore determina l’alfabeto da convertire. Ripeti per annullare.";
 "launchAtLogin" = "Apri all’accesso";
 "accessibilityAllowed" = "Accesso ad Accessibilità consentito";
 "accessibilityRequired" = "È richiesto l’accesso ad Accessibilità";
 "allow" = "Consenti…";
-"lettersHint" = "Cambiano solo le lettere, mantenendo maiuscole e minuscole. Numeri, punteggiatura e lettere associate a tasti di punteggiatura restano invariati.";
+"lettersHint" = "Ogni carattere diventa quello dello stesso tasto nell’altro layout, comprese le lettere sui tasti di punteggiatura. Virgolette e parentesi che racchiudono un testo restano.";
 "recordingHint" = "Premi e rilascia Shift oppure scegli una scorciatoia con ⌘, ⌃, ⌥ o F1–F20. Esc annulla.";
 "shiftHint" = "Premi brevemente e rilascia Shift. Le maiuscole e la selezione con Shift non attivano la conversione.";
 "localOnly" = "Tutto rimane su questo Mac";
@@ -40,3 +40,8 @@
 "chooseTwoLayouts" = "Scegli due layout diversi abilitati in macOS.";
 "activeLayoutRequired" = "Passa a uno dei layout scelti per determinare la direzione di conversione.";
 "unsupportedSources" = "Non disponibili per la conversione diretta delle lettere:";
+"scope" = "Senza selezione";
+"scopeLastWord" = "Ultima parola";
+"scopeUntilOther" = "Indietro fino all’altro alfabeto";
+"scopeWholeText" = "Tutto il campo, un alfabeto";
+"switchInput" = "Cambia la lingua di input dopo la conversione";

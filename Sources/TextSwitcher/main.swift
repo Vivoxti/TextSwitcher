@@ -25,13 +25,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(.separator())
         menu.addItem(withTitle: L10n.text(.quitMenu), action: #selector(quit), keyEquivalent: "q").target = self
         statusItem.menu = menu
+        replacement.onConverted = { [weak self] id in
+            guard self?.model.switchesInputSource == true else { return }
+            SystemLayouts.select(id: id)
+            // An app finishing its own input source change can override the first request.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+                if SystemLayouts.currentID != id { SystemLayouts.select(id: id) }
+            }
+        }
         hotkeys.onPress = { [weak self] _ in
             guard let self, !self.model.recording,
                   NSWorkspace.shared.frontmostApplication?.processIdentifier != ProcessInfo.processInfo.processIdentifier else { return }
             guard let converter = self.model.converter() else { self.showError(self.model.message); return }
             Task { @MainActor in
                 do {
-                    try await self.replacement.replace(converter: converter)
+                    try await self.replacement.replace(converter: converter, scope: self.model.scope, typed: self.hotkeys.typed)
                     self.model.message = ""
                     self.statusItem.button?.toolTip = "TextSwitcher · \(self.model.shortcut.display)"
                 }
@@ -52,7 +60,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         deactivateObserver = NotificationCenter.default.addObserver(forName: NSApplication.didResignActiveNotification, object: NSApp, queue: .main) { [weak self] _ in
             if self?.model.recording == true { self?.model.stopRecording() }
         }
-        permissionTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in self?.hotkeys.retryShiftMonitor() }
+        permissionTimer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in self?.hotkeys.retryMonitor() }
         registerShortcuts()
         if !UserDefaults.standard.bool(forKey: "hasLaunched") {
             UserDefaults.standard.set(true, forKey: "hasLaunched")

@@ -9,6 +9,8 @@ final class SettingsModel: ObservableObject {
     @Published var unsupportedNames: [String] = []
     @Published var first: String { didSet { UserDefaults.standard.set(first, forKey: "firstSourceID") } }
     @Published var second: String { didSet { UserDefaults.standard.set(second, forKey: "secondSourceID") } }
+    @Published var scope: ConversionScope { didSet { UserDefaults.standard.set(scope.rawValue, forKey: "conversionScope") } }
+    @Published var switchesInputSource: Bool { didSet { UserDefaults.standard.set(switchesInputSource, forKey: "switchesInputSource") } }
     @Published var shortcut: Shortcut
     @Published var message: String = ""
     @Published var trusted = AXIsProcessTrusted()
@@ -21,6 +23,8 @@ final class SettingsModel: ObservableObject {
         let defaults = UserDefaults.standard
         first = defaults.string(forKey: "firstSourceID") ?? ""
         second = defaults.string(forKey: "secondSourceID") ?? ""
+        scope = defaults.string(forKey: "conversionScope").flatMap(ConversionScope.init) ?? .untilOtherAlphabet
+        switchesInputSource = defaults.object(forKey: "switchesInputSource") == nil || defaults.bool(forKey: "switchesInputSource")
         shortcut = defaults.data(forKey: "automaticShortcut").flatMap { try? JSONDecoder().decode(Shortcut.self, from: $0) } ?? .shift
         refreshLayouts()
         sourcesObserver = DistributedNotificationCenter.default().addObserver(forName: SystemLayouts.changeNotification, object: nil, queue: .main) { [weak self] _ in self?.refreshLayouts() }
@@ -109,6 +113,15 @@ struct SettingsView: View {
                             .font(.system(.body, design: .monospaced)).frame(minWidth: 140)
                             .accessibilityLabel(L10n.text(.changeShortcut))
                     }
+                    HStack {
+                        Text(L10n.text(.scope)).fixedSize(horizontal: false, vertical: true)
+                        Spacer()
+                        Picker(L10n.text(.scope), selection: $model.scope) {
+                            Text(L10n.text(.scopeLastWord)).tag(ConversionScope.lastWord)
+                            Text(L10n.text(.scopeUntilOther)).tag(ConversionScope.untilOtherAlphabet)
+                            Text(L10n.text(.scopeWholeText)).tag(ConversionScope.wholeText)
+                        }.labelsHidden().fixedSize()
+                    }
                     Text(L10n.text(.automaticHint))
                         .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true).frame(maxWidth: .infinity, alignment: .leading)
                 }.padding(10)
@@ -120,6 +133,7 @@ struct SettingsView: View {
                 Text(L10n.text(.unsupportedSources) + " " + model.unsupportedNames.joined(separator: ", ")).font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             VStack(alignment: .leading, spacing: 12) {
+                Toggle(L10n.text(.switchInput), isOn: $model.switchesInputSource)
                 Toggle(L10n.text(.launchAtLogin), isOn: Binding(get: { model.launchEnabled }, set: { model.setLaunch($0) }))
                 HStack {
                     Image(systemName: model.trusted ? "checkmark.circle.fill" : "lock.fill").foregroundStyle(model.trusted ? .green : .orange)

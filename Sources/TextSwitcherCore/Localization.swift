@@ -3,6 +3,7 @@ import Foundation
 public enum L10n {
     public enum Key: String, CaseIterable {
         case subtitle, layouts, firstLayout, secondLayout, convert, recordShortcut, changeShortcut
+        case scope, scopeLastWord, scopeUntilOther, scopeWholeText, switchInput
         case automaticHint, launchAtLogin, accessibilityAllowed, accessibilityRequired
         case allow, lettersHint, recordingHint, shiftHint, localOnly, settingsTitle, settingsMenu, quitMenu
         case loginApproval, loginFailed, shortcutFailed, registrationFailed

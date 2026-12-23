@@ -5,12 +5,12 @@
 "convert" = "Corregir distribución";
 "recordShortcut" = "Pulsa las teclas…";
 "changeShortcut" = "Cambiar atajo";
-"automaticHint" = "Se convierte el texto seleccionado. Sin selección, se convierte todo el campo activo.";
+"automaticHint" = "El texto seleccionado siempre se convierte. Sin selección, la palabra del cursor determina qué alfabeto se convierte. Repite para deshacer.";
 "launchAtLogin" = "Abrir al iniciar sesión";
 "accessibilityAllowed" = "Acceso a Accesibilidad concedido";
 "accessibilityRequired" = "Se requiere acceso a Accesibilidad";
 "allow" = "Permitir…";
-"lettersHint" = "Solo cambian las letras, conservando mayúsculas y minúsculas. Los números, signos y letras asociadas a teclas de puntuación no cambian.";
+"lettersHint" = "Cada carácter pasa a ser el de la misma tecla en la otra distribución, incluidas las letras en teclas de puntuación. Las comillas y los corchetes que rodean un texto se conservan.";
 "recordingHint" = "Pulsa y suelta Shift, o elige un atajo con ⌘, ⌃, ⌥ o F1–F20. Esc cancela.";
 "shiftHint" = "Pulsa brevemente y suelta Shift. Escribir mayúsculas o seleccionar con Shift no activa la conversión.";
 "localOnly" = "Todo se procesa en este Mac";
@@ -40,3 +40,8 @@
 "chooseTwoLayouts" = "Elige dos distribuciones distintas activadas en macOS.";
 "activeLayoutRequired" = "Cambia a una de las distribuciones elegidas para determinar el sentido de conversión.";
 "unsupportedSources" = "No disponibles para la conversión directa de letras:";
+"scope" = "Sin selección";
+"scopeLastWord" = "Última palabra";
+"scopeUntilOther" = "Hacia atrás hasta el otro alfabeto";
+"scopeWholeText" = "Todo el campo, un alfabeto";
+"switchInput" = "Cambiar el idioma de entrada tras convertir";

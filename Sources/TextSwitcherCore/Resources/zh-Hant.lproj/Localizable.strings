@@ -5,12 +5,12 @@
 "convert" = "修正鍵盤佈局";
 "recordShortcut" = "請按下按鍵…";
 "changeShortcut" = "更改快速鍵";
-"automaticHint" = "轉換選取的文字。未選取文字時，轉換目前輸入欄位的全部內容。";
+"automaticHint" = "選取的文字一律會轉換。未選取時,由游標處的單字決定轉換哪種字母。再次觸發即可復原。";
 "launchAtLogin" = "登入時啟動";
 "accessibilityAllowed" = "已允許輔助使用存取";
 "accessibilityRequired" = "需要輔助使用存取權限";
 "allow" = "允許…";
-"lettersHint" = "僅轉換字母並保留大小寫。數字、標點及與標點鍵對應的字母維持不變。";
+"lettersHint" = "每個字元都會變成另一佈局中同一按鍵輸入的字元,包括標點鍵上的字母。文字兩側成對的引號和括號維持不變。";
 "recordingHint" = "按下並放開 Shift，或設定包含 ⌘、⌃、⌥ 或 F1–F20 的快速鍵。按 Esc 取消。";
 "shiftHint" = "短按並放開 Shift 即可轉換。使用 Shift 輸入大寫字母或選取文字不會觸發轉換。";
 "localOnly" = "所有處理皆在此 Mac 上完成";
@@ -40,3 +40,8 @@
 "chooseTwoLayouts" = "請選擇 macOS 中已啟用的兩個不同佈局。";
 "activeLayoutRequired" = "請切換到一個選取的佈局，以判斷轉換方向。";
 "unsupportedSources" = "不支援直接字母轉換：";
+"scope" = "未選取文字時";
+"scopeLastWord" = "最後一個單字";
+"scopeUntilOther" = "向前直到另一種字母";
+"scopeWholeText" = "整個輸入欄位,僅一種字母";
+"switchInput" = "轉換後切換輸入語言";

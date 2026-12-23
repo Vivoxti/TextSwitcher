@@ -5,12 +5,12 @@
 "convert" = "Fix keyboard layout";
 "recordShortcut" = "Press keys…";
 "changeShortcut" = "Change shortcut";
-"automaticHint" = "Selected text is converted. With no selection, the entire active field is converted.";
+"automaticHint" = "Selected text is always converted. Without a selection, the word at the cursor decides which alphabet is converted. Trigger again to undo.";
 "launchAtLogin" = "Launch at login";
 "accessibilityAllowed" = "Accessibility access granted";
 "accessibilityRequired" = "Accessibility access required";
 "allow" = "Allow…";
-"lettersHint" = "Only letters change, preserving case. Numbers and punctuation stay unchanged, as do letters paired with punctuation keys.";
+"lettersHint" = "Each character becomes what the same key types in the other layout, including letters on punctuation keys. Paired quotes and brackets around text stay.";
 "recordingHint" = "Tap and release Shift, or choose a shortcut with ⌘, ⌃, ⌥ or F1–F20. Esc cancels.";
 "shiftHint" = "Tap and release Shift to convert. Typing capital letters or selecting with Shift does not trigger conversion.";
 "localOnly" = "Everything stays on this Mac";
@@ -40,3 +40,8 @@
 "chooseTwoLayouts" = "Choose two different layouts enabled in macOS.";
 "activeLayoutRequired" = "Switch to one of the selected layouts to determine the conversion direction.";
 "unsupportedSources" = "Unavailable for direct letter conversion:";
+"scope" = "Without a selection";
+"scopeLastWord" = "Last word";
+"scopeUntilOther" = "Back to the other alphabet";
+"scopeWholeText" = "Entire field, one alphabet";
+"switchInput" = "Switch the input language after converting";
